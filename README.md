@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+ApniSec - Cybersecurity Issue Management Platform
+ApniSec is a specialized management system built for cybersecurity firms to track, manage, and resolve security vulnerabilities. It supports specific assessment types including Cloud Security, Reteam Assessments, and VAPT.
 
-## Getting Started
+🚀 Live Links
+Live Demo: [Insert Your Vercel URL Here]
 
-First, run the development server:
+GitHub Repository: https://github.com/AnandSundram/ApniSec
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Technical Architecture (Mandatory OOP)-
+Per the assignment requirements (Section 7), this project implements a strict Object-Oriented Programming (OOP) architecture using the Repository-Service-Handler pattern.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+  1.Handler Layer (src/app/api/): Manages HTTP requests, status codes, and utilizes Class-based handlers.
+  2.Service Layer (src/lib/backend/services/): Contains the business logic, coordinating between data access and external services (like Email).
+  3.Repository Layer (src/lib/backend/repositories/): Abstracts the database logic using Prisma 7 to interact with Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Tech Stack
+1.Framework: Next.js 15+ (App Router)
+2.Database: Supabase (PostgreSQL)
+3.ORM: Prisma 7.2.0
+4.Authentication: Custom JWT (JSON Web Tokens) with HTTP-only cookies.
+5.Security: Bcrypt (Password Hashing) & Custom Class-based Rate Limiter.
+6.Styling: Tailwind CSS.
 
-## Learn More
+Key Features & Security
+1.Issue Management: Full CRUD (Create, Read, Update, Delete) for security issues with type-based filtering.
+2.Authentication System: A custom-built login/register system without 3rd-party dependencies.
+3.Rate Limiting: Protects all API endpoints from brute-force attacks (100 req/15 min).
+4.SEO Optimized: Achieved 80%+ SEO score using Next.js Metadata API and Semantic HTML.
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Local Setup
+1.Clone the project:
+  git clone https://github.com/AnandSundram/ApniSec.git
+  cd ApniSec
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2.Install dependencies:
+  npm install
 
-## Deploy on Vercel
+3.Environment Setup: Create a .env file in the root:
+  DATABASE_URL="your_supabase_connection_string"
+  JWT_SECRET="your_secure_random_string"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4.Database Sync:
+  npx prisma generate
+  npx prisma db push
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5.Run Dev Server:
+  npm run dev
+
+Optimization Logs
+  1.Next.js 15 Compatibility: Updated dynamic route handlers to await parameters to satisfy the latest framework constraints.
+  2.Build Stability: Implemented force-dynamic on API routes to ensure successful production builds and real-time data fetching.
+
+  Submitted by: Sundram Anand
