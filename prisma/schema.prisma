@@ -1,0 +1,31 @@
+// This matches your Supabase PostgreSQL setup
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// User Model for Authentication
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  issues    Issue[]
+  createdAt DateTime @default(now())
+}
+
+// Issue Management Model
+model Issue {
+  id          String   @id @default(cuid())
+  type        String   // dropdown values: Cloud Security, Reteam Assessment, VAPT
+  title       String
+  description String
+  priority    String?  // optional
+  status      String?  // optional
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
